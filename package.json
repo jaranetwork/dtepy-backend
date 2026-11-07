@@ -9,11 +9,12 @@
     "worker": "node workers/facturaWorker.js",
     "worker:dev": "nodemon workers/facturaWorker.js",
     "worker:lote": "node workers/consultaResultadoLoteWorker.js",
-    "start:all": "concurrently \"npm start\" \"npm run worker\" \"npm run worker:lote\" \"npm run worker:cotizacion\"",
+    "start:all": "concurrently --kill-others-on-fail \"npm start\" \"npm run worker\" \"npm run worker:lote\" \"npm run worker:cotizacion\"",
     "dev:all": "concurrently \"npm run dev\" \"npm run worker:dev\"",
     "crear-admin": "node crear-admin.js",
     "kude:prepare": "node scripts/kude-prepare.js",
     "kude:doctor": "node scripts/kude-doctor.js",
+    "kude:compilar": "node scripts/kude-compilar.js",
     "test": "node --test \"tests/**/*.test.js\"",
     "worker:cotizacion": "node workers/cotizacionWorker.js"
   },
